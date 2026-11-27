@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamics UI — Styleguide &amp; Component Catalog</title>
+    <link rel="stylesheet" href="dynamics-ui.css">
+    <style>
+        .swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 16px;
+        }
+        .swatch {
+            border: 1px solid var(--color-border);
+            background: var(--color-bg);
+        }
+        .swatch-color {
+            height: 60px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .swatch-info {
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+        .swatch-info strong {
+            display: block;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .theme-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+        }
+        .preset-dot {
+            width: 18px;
+            height: 18px;
+            border: 1px solid #FFFFFF;
+            cursor: pointer;
+            padding: 0;
+        }
+        .demo-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="layout-app" id="appBody">
+
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <a href="#tokens" class="header-item">
+                <div class="icon-square"></div>
+                <span class="header-title">DYNAMICS UI — STYLEGUIDE</span>
+            </a>
+        </div>
+        <div class="top-bar-right">
+            <div class="theme-bar" title="Test highlight color (--color-highlight)">
+                <span style="font-size:11px; text-transform:uppercase; font-weight:600;">Accent:</span>
+                <button class="preset-dot" style="background:#CE1522;" onclick="setHighlight('#CE1522')" title="Crimson (#CE1522)"></button>
+                <button class="preset-dot" style="background:#0078D4;" onclick="setHighlight('#0078D4')" title="Dynamics Blue (#0078D4)"></button>
+                <button class="preset-dot" style="background:#107C10;" onclick="setHighlight('#107C10')" title="Forest Green (#107C10)"></button>
+                <button class="preset-dot" style="background:#5C2D91;" onclick="setHighlight('#5C2D91')" title="Royal Purple (#5C2D91)"></button>
+                <button class="preset-dot" style="background:#D83B01;" onclick="setHighlight('#D83B01')" title="Burnt Orange (#D83B01)"></button>
+                <input type="color" id="colorPicker" value="#CE1522" oninput="setHighlight(this.value)" title="Custom accent color" style="width:24px; height:22px; border:1px solid #FFFFFF; background:none; cursor:pointer;">
+            </div>
+            <div class="header-item" onclick="toggleLayoutMode()" id="layoutToggleBtn">MODE: ADMIN (SIDEBAR)</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-toggle-btn" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+                <div class="icon-wrapper"><div class="icon-square"></div></div>
+                <span class="nav-text">Collapse Menu</span>
+            </div>
+            <ul class="nav-list">
+                <a href="#tokens" class="nav-item active"><div class="icon-wrapper"><div class="icon-square"></div></div><span class="nav-text">Color Tokens</span></a>
+                <a href="#buttons" class="nav-item"><div class="icon-wrapper"><div class="icon-square"></div></div><span class="nav-text">Buttons &amp; Forms</span></a>
+                <a href="#tables" class="nav-item"><div class="icon-wrapper"><div class="icon-square"></div></div><span class="nav-text">Tables &amp; Panels</span></a>
+                <a href="#showcase" class="nav-item"><div class="icon-wrapper"><div class="icon-square"></div></div><span class="nav-text">Showcase Cards</span></a>
+                <a href="#modal" class="nav-item" onclick="openModal('sampleModal'); return false;"><div class="icon-wrapper"><div class="icon-square"></div></div><span class="nav-text">Test Modal</span></a>
+            </ul>
+        </nav>
+
+        <main class="content-area">
+            <h2 class="section-title" id="tokens">1. Color Tokens &amp; Typography (Segoe UI)</h2>
+            <div class="swatch-grid">
+                <div class="swatch">
+                    <div class="swatch-color" style="background: var(--color-bg);"></div>
+                    <div class="swatch-info"><strong>--color-bg</strong>#FFFFFF</div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background: var(--color-text);"></div>
+                    <div class="swatch-info"><strong>--color-text</strong>#000000</div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background: var(--color-highlight);"></div>
+                    <div class="swatch-info"><strong>--color-highlight</strong><span id="hexLabel">#CE1522</span> (customizable)</div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background: var(--color-hover);"></div>
+                    <div class="swatch-info"><strong>--color-hover</strong>#EDEBE9</div>
+                </div>
+            </div>
+
+            <h2 class="section-title" id="buttons">2. Buttons &amp; Forms</h2>
+            <div class="dashboard-box" style="margin-bottom: 24px;">
+                <div class="dashboard-box-header">Button Variants</div>
+                <div class="dashboard-box-body demo-row">
+                    <button class="btn-dynamics">Default (Secondary)</button>
+                    <button class="btn-dynamics btn-dynamics-primary">Primary (Accent)</button>
+                    <button class="btn-dynamics btn-dynamics-dark">Dark (Strong Action)</button>
+                    <button class="btn-dynamics btn-dynamics-sm">Compact</button>
+                    <button class="btn-dynamics btn-dynamics-primary btn-dynamics-sm" onclick="openModal('sampleModal')">Open Modal</button>
+                </div>
+            </div>
+
+            <div class="dashboard-box">
+                <div class="dashboard-box-header">Standard Form (.form-row)</div>
+                <div class="dashboard-box-body">
+                    <div class="form-grid-2">
+                        <div class="form-row">
+                            <label>Product Title</label>
+                            <input type="text" placeholder="e.g. Acer Aspire 5 Ryzen 5">
+                        </div>
+                        <div class="form-row">
+                            <label>Active Accent Color</label>
+                            <input type="text" id="accentInput" value="#CE1522" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label>Full Description</label>
+                        <textarea rows="3" placeholder="Complete item details..."></textarea>
+                    </div>
+                    <div class="dropzone">Drag and drop images here or click to browse (Standard Dropzone)</div>
+                </div>
+            </div>
+
+            <h2 class="section-title" id="tables">3. Tables &amp; Split Panels</h2>
+            <div class="dynamics-table-wrapper" style="margin-bottom: 24px;">
+                <table class="dynamics-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Coupon</th>
+                            <th style="text-align:right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Acer Aspire 5 Ryzen 5</strong></td>
+                            <td>$599.00</td>
+                            <td>ACER10</td>
+                            <td style="text-align:right;">
+                                <button class="btn-dynamics btn-dynamics-sm">Edit</button>
+                                <button class="btn-dynamics btn-dynamics-primary btn-dynamics-sm">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>24&quot; IPS 100Hz Monitor</strong></td>
+                            <td>$129.00</td>
+                            <td>&mdash;</td>
+                            <td style="text-align:right;">
+                                <button class="btn-dynamics btn-dynamics-sm">Edit</button>
+                                <button class="btn-dynamics btn-dynamics-primary btn-dynamics-sm">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-box">
+                    <div class="dashboard-box-header">Left Panel (.dashboard-box)</div>
+                    <div class="dashboard-box-body">Sample content in a split layout (side by side on desktop, stacked on mobile).</div>
+                </div>
+                <div class="dashboard-box">
+                    <div class="dashboard-box-header">Right Panel (.dashboard-box)</div>
+                    <div class="dashboard-box-body">Maintains a 1px black border, solid header bar, and uniform spacing.</div>
+                </div>
+            </div>
+
+            <h2 class="section-title" id="showcase">4. Showcase (Search, Gallery &amp; Smart Description)</h2>
+            <div class="showcase-toolbar">
+                <div>
+                    <strong style="font-size:18px; text-transform:uppercase;">Showcase</strong>
+                    <p class="showcase-subtitle">Public layout without sidebar (toggle in top bar to preview)</p>
+                </div>
+                <form class="search-bar" onsubmit="return false;">
+                    <input type="text" placeholder="Search by title...">
+                    <button class="btn-dynamics btn-dynamics-dark" type="submit">Search</button>
+                </form>
+            </div>
+
+            <div class="showcase-grid">
+                <!-- Card with long expandable description and multiple images -->
+                <article class="product-card">
+                    <div class="product-gallery" data-total="2">
+                        <div class="gallery-track">
+                            <div class="gallery-slide"><span style="font-size:12px; color:#555; text-transform:uppercase;">Image 1 of 2 (Slide A)</span></div>
+                            <div class="gallery-slide" style="background:#EFEFEF;"><span style="font-size:12px; color:#555; text-transform:uppercase;">Image 2 of 2 (Slide B)</span></div>
+                        </div>
+                        <button type="button" class="gallery-btn prev" aria-label="Previous">&#8249;</button>
+                        <button type="button" class="gallery-btn next" aria-label="Next">&#8250;</button>
+                        <span class="gallery-counter">1 / 2</span>
+                    </div>
+                    <div class="product-body">
+                        <h3 class="product-title">Acer Aspire 5 Ryzen 5 512GB SSD</h3>
+                        <div class="product-prices">
+                            <span class="price-old">$899.00</span>
+                            <span class="price-current">$599.00</span>
+                        </div>
+                        <div class="coupon-box" onclick="copyCoupon(this, 'ACER10')">
+                            <span>ACER10</span>
+                            <small>Copy</small>
+                        </div>
+                        <div class="desc-wrap">
+                            <p class="desc-text collapsed">Powered by an AMD Ryzen 5 processor, 8GB expandable RAM, 512GB NVMe SSD, and a 15.6-inch Full HD anti-glare display. Built for daily productivity, multitasking, and long battery life.</p>
+                            <button type="button" class="btn-expand" onclick="toggleDesc(this)">+ Expand</button>
+                        </div>
+                        <a href="#" class="btn-dynamics btn-dynamics-dark" onclick="return false;">View Deal</a>
+                    </div>
+                </article>
+
+                <!-- Card with short description (no expand button) -->
+                <article class="product-card">
+                    <div class="product-gallery" data-total="1">
+                        <div class="gallery-track">
+                            <div class="gallery-slide"><span style="font-size:12px; color:#555; text-transform:uppercase;">Single Image (No Arrows)</span></div>
+                        </div>
+                    </div>
+                    <div class="product-body">
+                        <h3 class="product-title">Ergonomic Wireless Mouse</h3>
+                        <div class="product-prices">
+                            <span class="price-current">$24.90</span>
+                        </div>
+                        <div class="desc-wrap">
+                            <p class="desc-text">Short description: displayed in full with no expand button needed.</p>
+                        </div>
+                        <a href="#" class="btn-dynamics btn-dynamics-dark" onclick="return false;">View Deal</a>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <nav class="bottom-nav-mobile" id="mobileNav">
+        <div class="bottom-nav-item" onclick="document.getElementById('sidebar').classList.toggle('mobile-open')"><div class="icon-square" style="border-width:2px;"></div></div>
+        <a class="bottom-nav-item" href="#showcase"><div class="icon-square"></div></a>
+        <div class="bottom-nav-item" onclick="openModal('sampleModal')"><div class="icon-square"></div></div>
+    </nav>
+
+    <div class="modal-overlay" id="sampleModal" onclick="if(event.target===this) closeModals()">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>Standard Dynamics Modal</span>
+                <span style="cursor:pointer;" onclick="closeModals()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Standard modal layout with 550px max width, 48px black header bar, and 1px sharp borders.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-dynamics" onclick="closeModals()">Cancel</button>
+                <button class="btn-dynamics btn-dynamics-primary" onclick="closeModals()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setHighlight(hex) {
+            const upper = hex.toUpperCase();
+            document.documentElement.style.setProperty('--color-highlight', upper);
+            document.getElementById('hexLabel').textContent = upper;
+            document.getElementById('colorPicker').value = upper;
+            document.getElementById('accentInput').value = upper;
+        }
+
+        function toggleLayoutMode() {
+            const body = document.getElementById('appBody');
+            const sidebar = document.getElementById('sidebar');
+            const btn = document.getElementById('layoutToggleBtn');
+            const isApp = body.classList.toggle('layout-app');
+            body.classList.toggle('layout-public', !isApp);
+            sidebar.style.display = isApp ? 'flex' : 'none';
+            btn.textContent = isApp ? 'MODE: ADMIN (SIDEBAR)' : 'MODE: PUBLIC (NO SIDEBAR)';
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModals() { document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('open')); }
+
+        function toggleDesc(btn) {
+            const collapsed = btn.previousElementSibling.classList.toggle('collapsed');
+            btn.textContent = collapsed ? '+ Expand' : '− Collapse';
+        }
+
+        function copyCoupon(el, code) {
+            navigator.clipboard?.writeText(code);
+            const label = el.querySelector('small');
+            label.textContent = 'Copied';
+            setTimeout(() => { label.textContent = 'Copy'; }, 1500);
+        }
+
+        document.querySelectorAll('.product-gallery').forEach(gal => {
+            const total = parseInt(gal.dataset.total, 10);
+            if (total <= 1) return;
+            const track = gal.querySelector('.gallery-track');
+            const counter = gal.querySelector('.gallery-counter');
+            let idx = 0;
+            const go = n => {
+                idx = (n + total) % total;
+                track.style.transform = `translateX(-${idx * 100}%)`;
+                if (counter) counter.textContent = `${idx + 1} / ${total}`;
+            };
+            gal.querySelector('.prev').addEventListener('click', () => go(idx - 1));
+            gal.querySelector('.next').addEventListener('click', () => go(idx + 1));
+        });
+    </script>
+</body>
+</html>
