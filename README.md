@@ -1,3 +1,5 @@
+https://louilinz.github.io/dynamics-ui/
+
 # Dynamics UI
 
 A lightweight, dependency-free CSS design system inspired by Microsoft Dynamics — built around a high-contrast black-on-white aesthetic, sharp `0px` geometry, `Segoe UI` typography, and a user-customizable accent color.
